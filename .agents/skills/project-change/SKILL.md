@@ -3,8 +3,7 @@ name: project-change
 description: Implement or maintain this repository using spec-first contracts, requirement coverage, evidence archiving and exact-candidate independent review. Use for project features, fixes, tests, tooling, documentation and releases.
 ---
 
-Use the sibling graph-first skill for coding and review. Refresh/consult CRG;
-Graphify is generated only at release, never per commit/turn.
+Use native source reads, scoped searches and ordinary project commands directly.
 
 Read docs/architecture/README.md and the owning feature architecture before
 implementation. Record impact for every task; use the sibling architecture-review

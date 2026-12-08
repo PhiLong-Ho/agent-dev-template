@@ -1,5 +1,9 @@
 # Change: graph-first development and current UI references
 
+> Historical and inactive: graph tooling was removed at the owner's request.
+> The instructions, source paths and measurements below describe the retired setup,
+> not required or available current tooling. Use [default tooling](../specs/default-tooling.md) now.
+
 ## Contract
 
 SPEC.md Story 4 and FR-004–FR-007 define shared local Claude/Codex hooks, bounded

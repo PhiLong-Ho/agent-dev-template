@@ -62,7 +62,6 @@
     ],
     "artifacts": [
       "example-*.zip"
-    ],
-    "knowledge_graph": true
+    ]
   }
 }

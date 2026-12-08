@@ -33,7 +33,7 @@ authorized scope; do not silently include unrelated content or rewrite originals
 
 The only intentional screenshot assets in Git are small current approved
 [master UI references](ui-reference/README.md). Historical/test captures stay in
-archives. Master assets and all raw evidence are excluded from graph inputs.
+archives.
 
 ## Privacy overrides retention
 

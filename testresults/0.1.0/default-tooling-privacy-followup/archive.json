@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "archive": "evidence.zip",
+  "archive_sha256": "23c39e3a22423a68191a7e7eb3af1fd43c62286dded67043309bada9b1d2d9b3",
+  "archive_bytes": 37929,
+  "file_count": 17,
+  "raw_bytes": 190579,
+  "created_utc": "2026-10-21T08:22:40.144521+00:00",
+  "context": {
+    "scope": "Current Windows full host after legacy cache guard fix: 95 passed, 1 symlink privilege skip; configured/static gates passed. No remote/app/device/performance verification.",
+    "source_commit": "f81bded460340f464cc8d00fbb8c77fcf11f2a05",
+    "tested_source_files_sha256": "7011a380634c426542a4ba56651c87970d1ac11e49c9792d8e29da2652bbcf49",
+    "host_report_sha256": "dbd4991723c7f4bd9c399cf9ac04c1d0fac8e7d5bbaf1ec4c9fc5c2c3ddb1e91"
+  },
+  "storage": {
+    "kind": "local-only",
+    "path": "artifacts/evidence/default-tooling-privacy-followup/evidence.zip",
+    "availability": "Verified local bytes available to reviewers; not uploaded. Raw host logs contain machine paths; not approved for publication.",
+    "retention": "Retain locally through owner review; remote availability/retention not promised."
+  }
+}

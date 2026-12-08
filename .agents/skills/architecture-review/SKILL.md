@@ -4,8 +4,8 @@ description: Review architectural impact before implementation when a change may
 ---
 
 Read AGENTS.md, docs/ARCHITECTURE.md, docs/architecture/README.md and the owning
-spec/feature architecture page. Consult current code-review-graph, then inspect
-actual source and tests. Graphify is a release snapshot, not current truth.
+spec/feature architecture page. Inspect current source and tests using native
+file tools and scoped searches.
 
 Every task records an architecture-impact note. A clearly local wording, style
 or implementation correction can record N/A with its source-based reason. If the

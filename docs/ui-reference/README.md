@@ -36,5 +36,4 @@ Check runs in quality CI and rejects missing/duplicate states, corrupt/changed
 images, missing approval metadata and stale relevant source hashes. Approval is
 attested, not authenticated. The gate does not judge pixels or discover undeclared
 UI sources. Intentional small master images are versioned; historical/test captures
-stay in ignored runs, Actions artifacts and release archives. All are excluded
-from graph inputs.
+stay in ignored runs, Actions artifacts and release archives.

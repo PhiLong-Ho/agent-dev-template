@@ -40,14 +40,14 @@ then `verify`; build requires clean tagged source.
 Tests mock GitHub and do not authorize a real publish. Manual Actions dispatch
 accepts an existing tag and applies the same gates.
 
-## Release knowledge snapshot
+## Default release contents
 
-The default release.knowledge_graph flag requires pinned graph dependencies and
-[release-only Graphify](GRAPH_FIRST.md). The build creates code/doc graph ZIP and
-input manifest, validates source/file coverage and includes both in sealed exports
-and release checksums. Missing/failed extraction blocks publication. Never install
-Graphify commit/checkout/watch hooks. The graph uses local AST and explicit document
-headings/links; it does not claim semantic inference.
+Releases require configured artifacts, Markdown/JSON reports, current source-bound
+host evidence and checksums. No graph snapshot or graph dependency is required.
+Remove the retired release.knowledge_graph option from older project configuration;
+validation rejects it rather than silently changing a requested release scope.
+Previously published graph snapshots remain historical bytes bound to their
+original release/tool version and are not regenerated or resealed by this change.
 
 ## Release architecture review
 

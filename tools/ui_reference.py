@@ -8,12 +8,21 @@ import re
 import struct
 import zlib
 
-from graph_common import git, read_json
+import subprocess
+
+from project import read_json
 
 
 def source_hashes(root, patterns):
     names = set(
-        git(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z").split("\0")
+        subprocess.check_output(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=root,
+            timeout=5,
+            stderr=subprocess.PIPE,
+        )
+        .decode("utf-8")
+        .split("\0")
     )
     selected = {}
     for pattern in patterns:

@@ -18,6 +18,82 @@ class PrivacyTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertTrue(check_privacy.tracked_errors([name]))
 
+    def test_private_telemetry_store_paths_are_rejected_but_reviewable_aggregates_are_allowed(self):
+        for name in (
+            "cache/telemetry/events-20261020-000000.jsonl",
+            "cache/telemetry/key",
+            "cache/context-state.json",
+            "cache/context-state.tmp",
+            "host/Telemetry/events.jsonl",
+        ):
+            self.assertTrue(check_privacy.tracked_errors([name]))
+            self.assertTrue(check_privacy.public_member_errors(name, b"{}"))
+        self.assertEqual(
+            check_privacy.tracked_errors(
+                [
+                    "docs/graph-usage-summary.json",
+                    "tools/graph_telemetry.py",
+                    "src/telemetry/monitor.py",
+                ]
+            ),
+            [],
+        )
+        self.assertEqual(
+            check_privacy.public_member_errors("host/graph-usage-summary.json", b"{}"), []
+        )
+
+    def test_legacy_graph_cache_paths_are_rejected_without_blocking_source_or_summaries(self):
+        for name in [
+            ".code-review-graph/graph.db",
+            ".codegraph/graph.db",
+            ".graph-first/session.json",
+            "graphify-out/graph.json",
+            "host/.CODEGRAPH/graph.db-wal",
+            "host/.code-review-graph/README.md",
+            "host/graphify-out/summary.md",
+            "agent-graph-first/runtime.json",
+            "nested\\.graph-first\\session.json",
+        ]:
+            with self.subTest(name=name):
+                self.assertTrue(check_privacy.tracked_errors([name]))
+                self.assertTrue(check_privacy.public_member_errors(name, b"{}"))
+        for name in [
+            "tools/check_privacy.py",
+            "docs/GRAPH_FIRST.md",
+            "docs/graph-usage-summary.json",
+        ]:
+            self.assertEqual(check_privacy.tracked_errors([name]), [])
+            self.assertEqual(check_privacy.public_member_errors(name, b"{}"), [])
+        self.assertTrue(
+            check_privacy.public_member_errors("host/renamed.txt", b"SQLite format 3\0")
+        )
+
+    def test_public_input_rejects_cache_root_and_ancestors(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for folder in (root / ".GrApH-FiRsT", root / ".codegraph" / "run", root / "ordinary"):
+                folder.mkdir(parents=True)
+                (folder / "state.json").write_text("{}", encoding="utf-8")
+            for folder in (root / ".GrApH-FiRsT", root / ".codegraph" / "run"):
+                with self.subTest(folder=folder.name):
+                    self.assertTrue(check_privacy.public_errors(folder))
+            self.assertEqual(check_privacy.public_errors(root / "ordinary"), [])
+
+    def test_force_indexed_ignored_graph_cache_fails_candidate_and_repository_guards(self):
+        import review_gate
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / ".gitignore").write_text(".codegraph/\n", encoding="utf-8")
+            (root / ".codegraph").mkdir()
+            (root / ".codegraph/graph.db").write_bytes(b"SQLite format 3\0synthetic")
+            self.assertEqual(check_privacy.repository_errors(root), [])
+            subprocess.run(["git", "add", "-f", ".codegraph/graph.db"], cwd=root, check=True)
+            self.assertTrue(check_privacy.repository_errors(root))
+            with self.assertRaisesRegex(ValueError, "Private graph"):
+                review_gate.candidate(root)
+
     def test_safe_summaries_and_application_assets_are_allowed(self):
         self.assertEqual(
             [],
@@ -88,6 +164,12 @@ class PrivacyTests(unittest.TestCase):
             except OSError as error:
                 self.skipTest(f"Symlink privilege unavailable: {error}")
             self.assertTrue(check_privacy.public_errors(folder))
+            cache_run = folder / ".graph-first" / "run"
+            cache_run.mkdir(parents=True)
+            (cache_run / "state.json").write_text("{}", encoding="utf-8")
+            alias = folder / "alias"
+            alias.symlink_to(cache_run.parent, target_is_directory=True)
+            self.assertTrue(check_privacy.public_errors(alias / "run"))
 
     def test_repository_guard_checks_new_index_paths_and_ignored_local_capture(self):
         with tempfile.TemporaryDirectory() as temp:

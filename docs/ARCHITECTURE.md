@@ -43,33 +43,24 @@ Keep product state/ownership diagrams here as the product grows, and user-visibl
 flows in the owning feature contract. Render and inspect changed Mermaid diagrams;
 compare semantics against source. Syntax success alone does not prove accuracy.
 
-## Graph and reference ownership
+## Native tooling and UI-reference ownership
 
-| Owner | Responsibility |
-| --- | --- |
-| graph_common.py | Mandatory text input allowlist, exclusions, budgets and tool versions |
-| graph_first.py / graph_worker.py | Client hook protocol, locks/freshness, CRG incremental parsing and bounded navigation |
-| install_graph_first.py | Explicit backed-up idempotent user configuration and discoverable skills |
-| graph_release.py / release.py | Release-only Graphify AST, structural document links and sealed snapshot validation |
-| ui_reference.py / docs/ui-reference | Latest approved screen/state assets and source/image freshness gate |
+Agents inspect source with ordinary reads and scoped search commands. There is no
+graph service, automatic graph hook or indexing prerequisite. The independent
+[UI-reference gate](../tools/ui_reference.py) uses project JSON helpers and raw
+NUL-delimited Git inventory; it retains source/image/approval validation.
+The [default-tooling overview and sequence](architecture/features/default-tooling.md)
+show these boundaries separately from release reports and evidence integrity.
 
-The [owning feature flow](specs/graph-first.md#feature-flow) separates current CRG
-from immutable release graph context and human/agent-approved visual references.
-No repo-controlled hook commands or model billing are introduced by indexing.
-
-~~~mermaid
-flowchart TB
-    Claude[Claude Code events] --> Runtime[Shared installed user hook]
-    Codex[Codex events and native trust] --> Runtime
-    Runtime --> Policy[Curated input hashes and budgets]
-    Policy --> Worker[Serialized bounded CRG parser worker]
-    Worker --> Cache[Root-isolated SQLite and freshness marker]
-    Cache --> Context[Bounded locations and neighbor context]
-    Release[Reviewed clean tagged release] --> Corpus[Tracked eligible source and documents]
-    Corpus --> Graphify[Local Graphify AST and explicit document links]
-    Graphify --> Seal[Graph ZIP and manifest in validated release package]
-    Sources[Relevant UI sources and approved captures] --> Reference[Catalog source and image integrity gate]
-~~~
+```mermaid
+flowchart LR
+    Agent[Agent request] --> Tools[Native source reads and scoped searches]
+    Tools --> Sources[Current source and tests]
+    Sources --> Quality[Configured host checks]
+    Actual[Inspected current UI sources and renders] --> Reference[Independent reference gate]
+    Quality --> Release[Authorized release report and evidence]
+    Reference --> Release
+```
 
 ## Local command observation
 
@@ -99,3 +90,6 @@ host evidence. `check_privacy.py` guards indexed raw paths and actual host input
 before upload; failure withholds the artifact. Integrity packaging remains separate.
 Release validation applies the same policy to verified archive members before
 export/publication, without extracting them. Hash validity alone permits no upload.
+
+Retained historical graph caches, context state and backups remain private and
+ignored. Their removal from active tooling does not authorize publishing them.

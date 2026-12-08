@@ -24,8 +24,7 @@ publication. Messages printed by those fixtures are not actual remote publicatio
 Run shared device/environment suites sequentially and restore usability afterward.
 Retain raw failures; follow [evidence policy](EVIDENCE.md).
 
-Graph workflow acceptance uses real pinned CRG and Graphify in temporary Git
-repositories on both CI platforms, plus payload/fault fixtures. User config tests
-use an isolated home and execute the installed command through the native shell.
-They never modify the real user home or fabricate native Codex trust. Product UI
-reference fixtures test integrity/freshness, not rendered product correctness.
+Independent UI-reference acceptance uses synthetic source and PNG fixtures to
+reject stale sources/images, missing states and invalid approval records. Host and
+release fixtures require no graph package. Product UI renders and native client
+activation remain separate from these deterministic tooling checks.

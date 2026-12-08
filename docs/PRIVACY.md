@@ -36,6 +36,13 @@ then verify remote refs and public artifacts. GitHub Support must handle cached
 commit/PR references; other clones must be cleaned or replaced. Never merge old
 history back into the sanitized repository.
 
+## Retained private state after tooling removal
+
+Existing graph databases, old context/telemetry state and installer backups remain
+private and excluded even though active graph tooling is removed. Keep cache ignore
+rules and publication guards; hashes and safe-looking names do not authorize sharing.
+Historical measurements retain their original scope. Nothing is automatically exported.
+
 ## Publication boundary
 
 ```mermaid
@@ -72,6 +79,7 @@ sequenceDiagram
     Git->>CI: Reviewed safe source
     alt Routine host CI
         CI->>Guard: Current run directory
+    Note over Guard: Reject legacy cache roots and ancestors before reading members
         alt Safe input
             Guard-->>CI: Permit packing
             CI->>CI: Generic evidence pack and integrity check
@@ -101,3 +109,10 @@ sequenceDiagram
         end
     end
 ```
+
+Recognized legacy graph cache directories are rejected when the selected public
+evidence root is a cache directory or sits below one, including through an
+ancestor alias. The guard checks the root before reading members. It also rejects
+legacy cache paths that are explicitly indexed or nested inside a release archive.
+Public host input rejects renamed SQLite stores by signature. Aggregate telemetry
+and benchmark summaries require owner review before public delivery.

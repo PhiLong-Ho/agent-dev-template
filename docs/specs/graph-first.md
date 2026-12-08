@@ -1,5 +1,8 @@
 # Feature Specification: Graph-first development and current UI references
 
+> Historical record of the retired Graph First setup. See
+> [default tooling](default-tooling.md) for the current workflow.
+
 **Branch**: feat/graph-first-workflow **Status**: Implemented; evidence scoped separately
 **Input**: CRG hooks for Claude/Codex, release-only Graphify, latest approved UI references.
 
@@ -35,7 +38,7 @@ dirty release source and graph/source mismatch.
 ### Functional Requirements
 
 Baseline FR-004/WF-GRAPH-001, FR-005/WF-INSTALL-001, FR-006/WF-SNAPSHOT-001 and
-FR-007/WF-REFERENCE-001 own criteria. See [commands/limits](../GRAPH_FIRST.md) and
+FR-007/WF-REFERENCE-001 own criteria. See the
 [master reference protocol](../ui-reference/README.md).
 
 ### Key Entities
