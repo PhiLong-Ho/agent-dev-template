@@ -9,10 +9,9 @@ coverage, visual acceptance and protected-main rules continue to apply.
 
 Record the outcome, stable requirement IDs, acceptance scenarios, affected files
 and test plan in the existing change record. Keep the brief proportional to the
-change; do not create another report for each tool call. Consult current CRG and
-verify source/tests. Graph misses and uncertain impact require scoped inspection
-and broader checks; graph neighbors alone cannot justify excluding a scenario.
-Graphify remains release-only.
+change; do not create another report for each tool call. Inspect current source
+and tests with native reads and scoped searches. Uncertain impact requires broader
+inspection and checks; a navigation hint alone cannot justify excluding a scenario.
 
 Read the [code map and feature atlas](architecture/README.md) first. Record
 architectural impact; use the [architecture preflight](WORKFLOW.md#architecture-before-implementation)

@@ -5,8 +5,8 @@ SPEC.md owns stable numbered requirements; [coverage](../coverage.md) owns concr
 checks/gaps. Add product features with [the Spec Kit-style template](../templates/spec.md).
 Keep architecture/technical plans separate from observable product contracts.
 
-[Graph-first development](graph-first.md) owns client hooks, release graph snapshots
-and latest approved UI-reference behavior.
+[Default tooling](default-tooling.md) owns native source navigation and keeps
+[UI references](../ui-reference/README.md) independent of retired graph tooling.
 
 [Local development monitoring](local-monitoring.md) owns live observation, deadlines,
 raw-stream preservation and an independent read-only status view.

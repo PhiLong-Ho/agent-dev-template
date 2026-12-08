@@ -28,31 +28,6 @@
         "EvidenceArchiveTests.test_source_mutation_does_not_publish_verified_archive"
       ]
     },
-    "tools/tests/test_graph_workflow.py": {
-      "sha256": "11abb4905efe0ddc6a35e721cb00f26e3f827ccf7a9e68bea51c69c7a0c69536",
-      "cases": [
-        "GraphPolicyTests.test_extra_exclusions_and_budget_fail_without_reading_binary_as_code",
-        "GraphPolicyTests.test_only_eligible_tracked_code_documents_enter_release",
-        "GraphPolicyTests.test_path_traversal_and_nested_noise_are_never_eligible",
-        "HookTests.test_claude_grep_and_codex_edit_and_prompt_use_shared_context",
-        "HookTests.test_common_search_options_keep_results_and_add_graph_context",
-        "HookTests.test_first_hit_teaches_second_redirects_once_then_retry_is_allowed",
-        "HookTests.test_hits_outside_requested_directory_do_not_redirect_search",
-        "HookTests.test_misses_and_timeout_or_lock_failure_allow_diagnosed_fallback",
-        "HookTests.test_override_literal_complex_noncode_and_cross_repo_searches_proceed",
-        "HookTests.test_stop_never_requests_continuation_and_unknown_session_never_denies",
-        "HookTests.test_windows_backslash_paths_never_redirect_to_conflicting_directory",
-        "InstalledGraphTests.test_real_crg_refresh_observes_edits_deletions_and_test_relationships",
-        "InstalledGraphTests.test_real_graphify_release_contains_code_docs_links_and_provenance",
-        "InstallerTests.test_installed_command_executes_through_native_shell_with_spaces",
-        "InstallerTests.test_malformed_settings_fail_before_runtime_or_instruction_mutation",
-        "InstallerTests.test_private_settings_and_backups_stay_private_with_permissive_umask",
-        "InstallerTests.test_real_install_is_idempotent_backs_up_and_preserves_other_hooks_permissions",
-        "UIReferenceTests.test_latest_reference_rejects_source_and_image_changes",
-        "UIReferenceTests.test_missing_states_approval_and_unsafe_images_are_rejected",
-        "UIReferenceTests.test_no_ui_requires_explicit_empty_scope_and_reason"
-      ]
-    },
     "tools/tests/test_maintenance.py": {
       "sha256": "b16ea9de136a8caa2bfa2a6a371b178ed24852ad005e2cc04096e20833051f47",
       "cases": [
@@ -77,7 +52,7 @@
       ]
     },
     "tools/tests/test_pipeline.py": {
-      "sha256": "e425ea91f25c58e7e0d53ff55926746e5e3651228e4f59212684f72f72b80375",
+      "sha256": "78a176ae5e51d234b9d1e695485aef1dc94872944bc3dc29d1a713373cd41fd4",
       "cases": [
         "BootstrapTests.test_existing_or_uninspectable_protection_is_never_overwritten",
         "BootstrapTests.test_initialization_changes_identity_and_removes_inherited_approvals_only",
@@ -97,15 +72,16 @@
         "ProjectTests.test_nonzero_and_missing_commands_retain_failure_logs",
         "ProjectTests.test_post_command_monitor_fault_invalidates_acceptance_outcome",
         "ProjectTests.test_rejects_invalid_command_and_identity_configurations",
+        "ProjectTests.test_retired_graph_release_option_is_rejected",
         "ReleaseTests.test_clean_archive_privacy_validation_needs_no_extraction",
         "ReleaseTests.test_contaminated_host_source_is_rejected_before_sealing",
         "ReleaseTests.test_existing_published_or_draft_release_is_never_overwritten",
         "ReleaseTests.test_failed_host_check_retains_raw_attempt_without_release_package",
-        "ReleaseTests.test_graph_assets_are_required_exported_and_validated_before_publish",
         "ReleaseTests.test_hidden_nonzip_artifact_survives_exact_export_and_import_validation",
         "ReleaseTests.test_integrity_valid_private_archive_is_rejected_before_github_calls",
         "ReleaseTests.test_missing_empty_or_duplicate_changelog_notes_are_rejected",
         "ReleaseTests.test_missing_or_corrupt_evidence_refuses_before_remote_call",
+        "ReleaseTests.test_release_export_and_reports_work_without_graph_integration",
         "ReleaseTests.test_resealed_raw_test_or_source_context_mismatch_is_rejected",
         "ReleaseTests.test_resealed_report_mismatch_is_rejected",
         "ReleaseTests.test_resealed_wrong_archive_commit_is_rejected",
@@ -114,11 +90,15 @@
       ]
     },
     "tools/tests/test_privacy.py": {
-      "sha256": "4e407fd50f380091fdfcd3360a8a1242943886d2afc8e2e2dbb40a6b180cbe8f",
+      "sha256": "2899ec904334dc52adf57644e8edfacd7afba54fb72adf448f556b89f9d32b55",
       "cases": [
         "PrivacyTests.test_current_host_reports_pass_without_uploading_other_runs",
         "PrivacyTests.test_empty_and_linked_public_inputs_fail",
+        "PrivacyTests.test_force_indexed_ignored_graph_cache_fails_candidate_and_repository_guards",
+        "PrivacyTests.test_legacy_graph_cache_paths_are_rejected_without_blocking_source_or_summaries",
+        "PrivacyTests.test_private_telemetry_store_paths_are_rejected_but_reviewable_aggregates_are_allowed",
         "PrivacyTests.test_public_host_rejects_media_nested_archives_and_device_metadata",
+        "PrivacyTests.test_public_input_rejects_cache_root_and_ancestors",
         "PrivacyTests.test_public_member_guard_handles_posix_names_and_uncompressed_signatures",
         "PrivacyTests.test_raw_screenshots_logs_and_metadata_cannot_be_tracked",
         "PrivacyTests.test_renamed_capture_is_rejected_by_signature",
@@ -146,6 +126,16 @@
         "MonitorTests.test_streams_bytes_before_exit_with_readonly_observation_and_quiet_warning",
         "MonitorTests.test_timeout_and_cancellation_preserve_both_partial_streams",
         "MonitorTests.test_viewer_interrupt_detaches_without_control_action"
+      ]
+    },
+    "tools/tests/test_ui_reference.py": {
+      "sha256": "042a002caaa45c7c766d4662657f85dd3d3ed0c761024a5c10d7f6c32dbc2d61",
+      "cases": [
+        "UIReferenceTests.test_latest_reference_rejects_source_and_image_changes",
+        "UIReferenceTests.test_missing_states_approval_and_unsafe_images_are_rejected",
+        "UIReferenceTests.test_no_ui_requires_explicit_empty_scope_and_reason",
+        "UIReferenceTests.test_source_inventory_git_has_a_deadline",
+        "UIReferenceTests.test_source_inventory_preserves_leading_whitespace_in_filenames"
       ]
     }
   },
@@ -209,18 +199,19 @@
       "tools/tests/test_pipeline.py::ProjectTests.test_existing_configured_names_survive_bounded_monitor_labels",
       "tools/tests/test_pipeline.py::ProjectTests.test_nonzero_and_missing_commands_retain_failure_logs",
       "tools/tests/test_pipeline.py::ProjectTests.test_post_command_monitor_fault_invalidates_acceptance_outcome",
-      "tools/tests/test_pipeline.py::ProjectTests.test_rejects_invalid_command_and_identity_configurations"
+      "tools/tests/test_pipeline.py::ProjectTests.test_rejects_invalid_command_and_identity_configurations",
+      "tools/tests/test_pipeline.py::ProjectTests.test_retired_graph_release_option_is_rejected"
     ],
     "WF-RELEASE-001": [
       "tools/tests/test_pipeline.py::ReleaseTests.test_clean_archive_privacy_validation_needs_no_extraction",
       "tools/tests/test_pipeline.py::ReleaseTests.test_contaminated_host_source_is_rejected_before_sealing",
       "tools/tests/test_pipeline.py::ReleaseTests.test_existing_published_or_draft_release_is_never_overwritten",
       "tools/tests/test_pipeline.py::ReleaseTests.test_failed_host_check_retains_raw_attempt_without_release_package",
-      "tools/tests/test_pipeline.py::ReleaseTests.test_graph_assets_are_required_exported_and_validated_before_publish",
       "tools/tests/test_pipeline.py::ReleaseTests.test_hidden_nonzip_artifact_survives_exact_export_and_import_validation",
       "tools/tests/test_pipeline.py::ReleaseTests.test_integrity_valid_private_archive_is_rejected_before_github_calls",
       "tools/tests/test_pipeline.py::ReleaseTests.test_missing_empty_or_duplicate_changelog_notes_are_rejected",
       "tools/tests/test_pipeline.py::ReleaseTests.test_missing_or_corrupt_evidence_refuses_before_remote_call",
+      "tools/tests/test_pipeline.py::ReleaseTests.test_release_export_and_reports_work_without_graph_integration",
       "tools/tests/test_pipeline.py::ReleaseTests.test_resealed_raw_test_or_source_context_mismatch_is_rejected",
       "tools/tests/test_pipeline.py::ReleaseTests.test_resealed_report_mismatch_is_rejected",
       "tools/tests/test_pipeline.py::ReleaseTests.test_resealed_wrong_archive_commit_is_rejected",
@@ -232,34 +223,15 @@
       "tools/tests/test_pipeline.py::DocumentationTests.test_filesystem_path_aliases_report_link_errors_without_crashing",
       "tools/tests/test_pipeline.py::DocumentationTests.test_repository_docs_and_spec_sections_are_valid"
     ],
-    "WF-GRAPH-001": [
-      "tools/tests/test_graph_workflow.py::HookTests.test_claude_grep_and_codex_edit_and_prompt_use_shared_context",
-      "tools/tests/test_graph_workflow.py::HookTests.test_common_search_options_keep_results_and_add_graph_context",
-      "tools/tests/test_graph_workflow.py::HookTests.test_first_hit_teaches_second_redirects_once_then_retry_is_allowed",
-      "tools/tests/test_graph_workflow.py::HookTests.test_hits_outside_requested_directory_do_not_redirect_search",
-      "tools/tests/test_graph_workflow.py::HookTests.test_misses_and_timeout_or_lock_failure_allow_diagnosed_fallback",
-      "tools/tests/test_graph_workflow.py::HookTests.test_override_literal_complex_noncode_and_cross_repo_searches_proceed",
-      "tools/tests/test_graph_workflow.py::HookTests.test_stop_never_requests_continuation_and_unknown_session_never_denies",
-      "tools/tests/test_graph_workflow.py::HookTests.test_windows_backslash_paths_never_redirect_to_conflicting_directory",
-      "tools/tests/test_graph_workflow.py::InstalledGraphTests.test_real_crg_refresh_observes_edits_deletions_and_test_relationships"
-    ],
-    "WF-INSTALL-001": [
-      "tools/tests/test_graph_workflow.py::InstallerTests.test_installed_command_executes_through_native_shell_with_spaces",
-      "tools/tests/test_graph_workflow.py::InstallerTests.test_malformed_settings_fail_before_runtime_or_instruction_mutation",
-      "tools/tests/test_graph_workflow.py::InstallerTests.test_private_settings_and_backups_stay_private_with_permissive_umask",
-      "tools/tests/test_graph_workflow.py::InstallerTests.test_real_install_is_idempotent_backs_up_and_preserves_other_hooks_permissions"
-    ],
-    "WF-SNAPSHOT-001": [
-      "tools/tests/test_graph_workflow.py::GraphPolicyTests.test_extra_exclusions_and_budget_fail_without_reading_binary_as_code",
-      "tools/tests/test_graph_workflow.py::GraphPolicyTests.test_only_eligible_tracked_code_documents_enter_release",
-      "tools/tests/test_graph_workflow.py::GraphPolicyTests.test_path_traversal_and_nested_noise_are_never_eligible",
-      "tools/tests/test_graph_workflow.py::InstalledGraphTests.test_real_graphify_release_contains_code_docs_links_and_provenance",
-      "tools/tests/test_pipeline.py::ReleaseTests.test_graph_assets_are_required_exported_and_validated_before_publish"
-    ],
+    "WF-GRAPH-001": [],
+    "WF-INSTALL-001": [],
+    "WF-SNAPSHOT-001": [],
     "WF-REFERENCE-001": [
-      "tools/tests/test_graph_workflow.py::UIReferenceTests.test_latest_reference_rejects_source_and_image_changes",
-      "tools/tests/test_graph_workflow.py::UIReferenceTests.test_missing_states_approval_and_unsafe_images_are_rejected",
-      "tools/tests/test_graph_workflow.py::UIReferenceTests.test_no_ui_requires_explicit_empty_scope_and_reason"
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_latest_reference_rejects_source_and_image_changes",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_missing_states_approval_and_unsafe_images_are_rejected",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_no_ui_requires_explicit_empty_scope_and_reason",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_source_inventory_git_has_a_deadline",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_source_inventory_preserves_leading_whitespace_in_filenames"
     ],
     "WF-PRACTICE-001": [],
     "WF-MONITOR-001": [
@@ -269,6 +241,7 @@
       "tools/tests/test_pipeline.py::ProjectTests.test_nonzero_and_missing_commands_retain_failure_logs",
       "tools/tests/test_pipeline.py::ProjectTests.test_post_command_monitor_fault_invalidates_acceptance_outcome",
       "tools/tests/test_pipeline.py::ProjectTests.test_rejects_invalid_command_and_identity_configurations",
+      "tools/tests/test_pipeline.py::ProjectTests.test_retired_graph_release_option_is_rejected",
       "tools/tests/test_run_monitor.py::MonitorTests.test_both_observers_distinguish_unknown_from_observed_failure",
       "tools/tests/test_run_monitor.py::MonitorTests.test_capture_failure_stops_command_and_refuses_success",
       "tools/tests/test_run_monitor.py::MonitorTests.test_cli_refuses_success_for_post_command_monitor_fault",
@@ -293,13 +266,27 @@
       "tools/tests/test_pipeline.py::ReleaseTests.test_integrity_valid_private_archive_is_rejected_before_github_calls",
       "tools/tests/test_privacy.py::PrivacyTests.test_current_host_reports_pass_without_uploading_other_runs",
       "tools/tests/test_privacy.py::PrivacyTests.test_empty_and_linked_public_inputs_fail",
+      "tools/tests/test_privacy.py::PrivacyTests.test_force_indexed_ignored_graph_cache_fails_candidate_and_repository_guards",
+      "tools/tests/test_privacy.py::PrivacyTests.test_legacy_graph_cache_paths_are_rejected_without_blocking_source_or_summaries",
+      "tools/tests/test_privacy.py::PrivacyTests.test_private_telemetry_store_paths_are_rejected_but_reviewable_aggregates_are_allowed",
       "tools/tests/test_privacy.py::PrivacyTests.test_public_host_rejects_media_nested_archives_and_device_metadata",
+      "tools/tests/test_privacy.py::PrivacyTests.test_public_input_rejects_cache_root_and_ancestors",
       "tools/tests/test_privacy.py::PrivacyTests.test_public_member_guard_handles_posix_names_and_uncompressed_signatures",
       "tools/tests/test_privacy.py::PrivacyTests.test_raw_screenshots_logs_and_metadata_cannot_be_tracked",
       "tools/tests/test_privacy.py::PrivacyTests.test_renamed_capture_is_rejected_by_signature",
       "tools/tests/test_privacy.py::PrivacyTests.test_repository_guard_checks_new_index_paths_and_ignored_local_capture",
       "tools/tests/test_privacy.py::PrivacyTests.test_review_candidate_and_committed_refs_reject_raw_paths",
       "tools/tests/test_privacy.py::PrivacyTests.test_safe_summaries_and_application_assets_are_allowed"
+    ],
+    "WF-OBSERVE-001": [],
+    "WF-TOOLS-001": [
+      "tools/tests/test_pipeline.py::ProjectTests.test_retired_graph_release_option_is_rejected",
+      "tools/tests/test_pipeline.py::ReleaseTests.test_release_export_and_reports_work_without_graph_integration",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_latest_reference_rejects_source_and_image_changes",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_missing_states_approval_and_unsafe_images_are_rejected",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_no_ui_requires_explicit_empty_scope_and_reason",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_source_inventory_git_has_a_deadline",
+      "tools/tests/test_ui_reference.py::UIReferenceTests.test_source_inventory_preserves_leading_whitespace_in_filenames"
     ]
   }
 }

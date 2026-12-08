@@ -33,6 +33,8 @@ def validate(config):
         r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", config.get("version", "")
     ):
         raise ValueError("Use a stable MAJOR.MINOR.PATCH version")
+    if "knowledge_graph" in config.get("release", {}):
+        raise ValueError("Graph release integration is retired; remove release.knowledge_graph")
     for commands in (config.get("commands"), config.get("release", {}).get("build")):
         if not isinstance(commands, list) or not commands:
             raise ValueError("At least one quality/build command required")

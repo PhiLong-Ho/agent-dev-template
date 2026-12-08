@@ -1,11 +1,14 @@
 # Development graph, release graph and UI references
 
+> Historical record of the retired Graph First setup. See
+> [default tooling](../../specs/default-tooling.md) for the current workflow.
+
 [Code map and atlas](../README.md) | [Owning contract](../../specs/graph-first.md)
 
 ## Scope and source
 
-Source owners: [graph hook](../../../tools/graph_first.py), [worker](../../../tools/graph_worker.py), [release graph](../../../tools/graph_release.py) and [reference gate](../../../tools/ui_reference.py). This page describes current source and intended
-contracts; adopting projects must verify their own adapters and product behavior.
+The retired source owners were the graph hook, its worker and the release graph
+builder. The [reference gate](../../../tools/ui_reference.py) is still active.
 
 ## Component overview
 

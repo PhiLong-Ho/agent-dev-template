@@ -38,10 +38,37 @@ DEVICE_PARTS = {
 }
 
 
+PRIVATE_GRAPH_PARTS = {
+    ".code-review-graph",
+    ".codegraph",
+    ".graph-first",
+    "graphify-out",
+    "agent-graph-first",
+}
+
+
+def private_graph_path(path, *, directory=False):
+    portable = PurePosixPath(str(path).replace("\\", "/"))
+    parts = portable.parts if directory else portable.parts[:-1]
+    return any(part.lower() in PRIVATE_GRAPH_PARTS for part in parts)
+
+
+def private_telemetry_path(path):
+    parts = {part.lower() for part in path.parts[:-1]}
+    name = path.name.lower()
+    return (
+        name in {"context-state.json", "context-state.tmp"}
+        or "telemetry" in parts
+        and (name in {"key", "lock"} or (name.startswith("events") and name.endswith(".jsonl")))
+    )
+
+
 def tracked_errors(names):
     errors = []
     for name in names:
         path = Path(name)
+        if private_telemetry_path(path) or private_graph_path(path):
+            errors.append(f"Private graph state/telemetry must not be tracked: {name}")
         if (
             path.parts
             and path.parts[0].lower() == "testresults"
@@ -77,14 +104,23 @@ def public_member_errors(name, prefix):
     if (
         path.suffix.lower() in MEDIA
         or parts & DEVICE_PARTS
+        or private_telemetry_path(path)
+        or private_graph_path(path)
         or path.name.lower() in {"run.json", "capture.json", "logcat.txt", "device.json"}
         or path.name.lower().startswith(("window-", "display-", "device-", "app-before"))
     ):
         return [f"Private/device or nested binary evidence rejected: {name}"]
     if prefix.startswith(
-        (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"PK\x03\x04", b"7z\xbc\xaf\x27\x1c")
+        (
+            b"\x89PNG",
+            b"\xff\xd8\xff",
+            b"GIF8",
+            b"PK\x03\x04",
+            b"7z\xbc\xaf\x27\x1c",
+            b"SQLite format 3\0",
+        )
     ) or (prefix[:4] == b"RIFF" and prefix[8:12] == b"WEBP"):
-        return [f"Capture/archive signature rejected: {name}"]
+        return [f"Capture/archive/database signature rejected: {name}"]
     return []
 
 
@@ -96,6 +132,12 @@ def public_errors(folder):
         or getattr(folder, "is_junction", lambda: False)()
     ):
         return ["Public evidence input must be a real current-run directory"]
+    try:
+        roots = (folder.absolute(), folder.resolve(strict=True))
+    except (OSError, RuntimeError):
+        return ["Cannot resolve public evidence directory"]
+    if any(private_graph_path(root, directory=True) for root in roots):
+        return ["Public evidence directory is within a private graph cache"]
     count = 0
     for path in sorted(folder.rglob("*")):
         if path.is_symlink() or getattr(path, "is_junction", lambda: False)():

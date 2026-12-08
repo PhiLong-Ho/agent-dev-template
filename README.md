@@ -11,7 +11,7 @@ Click **Use this template**, clone your new repository, then:
 ```sh
 git switch -c chore/project-setup
 python tools/bootstrap.py init --name my-project --repository OWNER/REPO
-python -m pip install -r requirements-dev.txt -r requirements-graph.txt
+python -m pip install -r requirements-dev.txt
 git config core.hooksPath .githooks
 python tools/quality.py
 ```
@@ -28,8 +28,8 @@ Long runs print an attach command for the [local status viewer](docs/LOCAL_MONIT
 
 For an existing project, use [the adoption guide and ready-to-use prompt](docs/ADOPTING.md).
 
-Optional [Claude/Codex graph-first setup](docs/GRAPH_FIRST.md) and
-[latest approved UI references](docs/ui-reference/README.md).
+Use ordinary source tools directly; no graph setup is required.
+Maintain [latest approved UI references](docs/ui-reference/README.md) for UI changes.
 
 Test evidence: [privacy policy](docs/PRIVACY.md). Personal app captures stay local;
 public artifacts contain only guarded host results and reviewed synthetic fixtures.

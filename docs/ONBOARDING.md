@@ -13,7 +13,7 @@ or protection settings. Work on a branch before initialization:
 ```sh
 git switch -c chore/project-setup
 python tools/bootstrap.py init --name my-project --repository OWNER/NAME
-python -m pip install -r requirements-dev.txt -r requirements-graph.txt
+python -m pip install -r requirements-dev.txt
 git config core.hooksPath .githooks
 python tools/quality.py
 python -m src.example Ada
@@ -93,12 +93,14 @@ reviewers. Missing test JSON: fix runner adapter/source identity. Unavailable ra
 archive: report the gap; hashes cannot restore lost files. Permission/plan errors
 applying protection are not successful setup. Never fix gates by forging results.
 
-## Optional local graph setup and UI adaptation
+## Native source tools and UI adaptation
 
-Follow [graph-first setup](GRAPH_FIRST.md) once per machine for both clients;
-restart and review Codex /hooks. Global settings/permissions are preserved and
-backed up. Enable actual [UI references](ui-reference/README.md) when replacing
-the CLI with a UI; declare source patterns/states before claiming freshness.
+Read files and use scoped native searches or normal shell/test commands directly.
+No graph index, skill, daemon, client trust step or extra dependency is required.
+After removing a prior global graph installation, restart Claude/Codex to clear
+already-loaded guidance. Keep unrelated settings and model selection.
+Enable actual [UI references](ui-reference/README.md) when replacing the CLI with a
+UI; declare source patterns/states and inspect actual renders before approval.
 
 Before any version release, complete the
 [release architecture checkpoint](RELEASING.md#release-architecture-review), even

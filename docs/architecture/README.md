@@ -27,7 +27,6 @@ flowchart TB
     CI --> Release[Authorized release.py]
     Config --> Release
     Release --> Build[Configured build adapters]
-    Release --> Graph[graph_release.py curated release snapshot]
     Release --> Assets[Validated artifact, report, ZIP and checksums]
     Assets --> MemberGuard[Shared privacy guard on verified archive members]
     MemberGuard --> GitHub[Explicit publication through GitHub CLI]
@@ -35,8 +34,8 @@ flowchart TB
 
 The agent session makes design/review decisions. Local tools and Actions run
 configured commands; CI validates records and outcomes, not reviewer identity.
-Child processes are owned/bounded by the supervisor. Publication, local user-hook
-installation and GitHub protection are explicit external boundaries.
+Child processes are owned/bounded by the supervisor. Publication and GitHub protection are explicit external boundaries; default
+project tooling installs no global agent hooks.
 
 | Source owner | Responsibility and state |
 | --- | --- |
@@ -48,19 +47,17 @@ installation and GitHub protection are explicit external boundaries.
 | [evidence.py](../../tools/evidence.py) | Immutable safe ZIP/member integrity; packaging does not imply upload |
 | [check_privacy.py](../../tools/check_privacy.py) | Shared bounded path/signature policy for current-host input and verified public archive members |
 | [review_gate.py](../../tools/review_gate.py) | Canonical candidate digest excluding only approval record; validates two attestations |
-| [release.py](../../tools/release.py) and [package_example.py](../../tools/package_example.py) | Current gates/build/report/graph/evidence checks, explicit publication; replaceable build adapter |
+| [release.py](../../tools/release.py) and [package_example.py](../../tools/package_example.py) | Current gates/build/report/evidence checks, explicit publication; replaceable build adapter |
 | [bootstrap.py](../../tools/bootstrap.py) | Explicit identity setup and authorized protection API operations |
-| [graph_first.py](../../tools/graph_first.py), [graph_worker.py](../../tools/graph_worker.py), [graph_common.py](../../tools/graph_common.py) | Development CRG hook protocol, curated inputs, bounded root-isolated parser/cache |
-| [install_graph_first.py](../../tools/install_graph_first.py) | Explicit user-scope installation/backups; repository hooks do not grant authorization |
-| [graph_release.py](../../tools/graph_release.py) | Release-only Graphify AST/document snapshot, separate from current CRG |
 | [ui_reference.py](../../tools/ui_reference.py) and [catalog](../ui-reference/catalog.json) | Latest actually approved screen/state assets and source freshness; starter has no product UI |
 
 ## Data and lifetime boundaries
 
 Configuration/specs/source and approval attestations are tracked. Raw run files,
-process IDs, runtime status and local graph caches are transient/ignored. Release
-bundles bind artifacts, reports, source and archive members; they are not live CRG
-state. UI reference sources/captures need actual rendered approval independently.
+process IDs and runtime status are ignored. Retained private graph caches and old
+telemetry remain excluded after removal; their historical metrics are not current
+verification. Release bundles bind artifacts, reports, source and archive members.
+UI sources/captures need actual rendered approval independently.
 
 Review `project.py` argument substitution, canonical source fingerprints and archive
 name rules before adapting to another stack. The release path may invoke current
@@ -73,7 +70,7 @@ substitute for an adopting project's own execution and reviews.
 | --- | --- |
 | Reference CLI | [Example](features/reference-cli.md) |
 | Setup, verification, evidence and delivery | [Workflow](features/workflow.md) |
-| Development CRG, release graph and UI references | [Graph and references](features/graph-first.md) |
+| Native source tools and independent UI references | [Default tooling](features/default-tooling.md) |
 | Local command supervisor and observer | [Monitoring](features/local-monitoring.md) |
 | Daily risk, iteration, reuse and freeze | [Coding practice](features/coding-practice.md) |
 

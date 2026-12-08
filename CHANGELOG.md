@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Restore native source/search tooling; remove graph hooks, skills, dependencies,
+  telemetry commands and release graph generation while preserving UI-reference
+  and release evidence checks. Earlier graph entries below are historical.
+
 - Require a fresh architecture review for every release candidate before final
   code review, including patch, prerelease and documentation-only versions.
 

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "archive": "evidence.zip",
+  "archive_sha256": "88bf5147f01d2c2b745f127afd59ca86bcadd9f66e4da9dbe7d0b1667867cd75",
+  "archive_bytes": 37383,
+  "file_count": 17,
+  "raw_bytes": 191107,
+  "created_utc": "2026-12-08T15:40:19.975007+00:00",
+  "context": {
+    "scope": "Final Windows Python 3.11 host gates, including privacy-root and bounded UI Git inventory regressions.",
+    "packaging_commit": "f81bded460340f464cc8d00fbb8c77fcf11f2a05",
+    "packaging_tree_dirty": true
+  },
+  "storage": {
+    "kind": "local-only",
+    "path": "artifacts/evidence/graph-retirement-push-3/evidence.zip",
+    "path_base": "review checkout root"
+  }
+}

@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "candidate_sha256": "a3024cbb85c894dc1ef6ffeda6fdc48014f2e0027653a7fd1816a03d185237c0",
+  "candidate_sha256": "4ca5ec84e72600a4b2065a0f5b206823cf901bfced985d962d5b41d6e816df57",
   "reviews": [
     {
-      "agent_id": "/root/template_archive_corrected_a",
+      "agent_id": "/root/graph_revised_review_a",
       "fresh_agent": true,
       "verdict": "approve",
-      "reviewed_at": "2026-10-17T14:20:28Z",
-      "scope": "Complete staged archive privacy candidate, actual source/tests/spec/coverage, five current renders and four evidence bundles. No version release or DexDroid runtime approval.",
-      "summary": "No blocking findings. Integrity verification precedes shared privacy validation before release delivery. Routine CI/release diagram boundaries are accurate. Verified archive/member/source bindings and disclosed document-only host reuse; bounded path/signature checks do not establish semantic privacy."
+      "reviewed_at": "2026-12-08T15:43:20.2232686Z",
+      "scope": "Full staged retirement and setup cleanup; FR-007/FR-009/NFR-011; active docs, requirements, CI, release privacy, architecture and rendered sequence; archive and focused checks.",
+      "summary": "No blockers. Verified all 17 final raw members and 85 source fingerprints. Host 97 passed with one symlink-privilege skip; focused release, privacy, UI, docs, coverage and Windows junction/UTF-8 checks passed. Unpublished records and raw archives are outside the staged scope. Hosted CI, live migration, app/device/performance remain unverified."
     },
     {
-      "agent_id": "/root/template_archive_corrected_b",
+      "agent_id": "/root/graph_revised_review_b",
       "fresh_agent": true,
       "verdict": "approve",
-      "reviewed_at": "2026-10-17T14:20:39Z",
-      "scope": "Complete staged archive privacy candidate, actual source/tests/spec/coverage, five current renders and four evidence bundles. No version release or DexDroid runtime approval.",
-      "summary": "No blocking findings. Integrity verification precedes shared privacy validation before release delivery. Routine CI/release diagram boundaries are accurate. Verified archive/member/source bindings and disclosed document-only host reuse; bounded path/signature checks do not establish semantic privacy."
+      "reviewed_at": "2026-12-08T15:44:10.5521722Z",
+      "scope": "Full staged retirement; WF-TOOLS-001, WF-REFERENCE-001, WF-PRIVACY-001; active docs, CI and release compatibility; rendered architecture, archives and source binding.",
+      "summary": "No blockers. Verified all six supplied ZIPs, 17 final raw members and 85 source hashes. Independent focused rerun 21 passed and one privilege-dependent skip, plus Windows junction ancestry; staged scope excludes unpublished records/raw artifacts. Hosted CI, release, live migration, product UI/device/performance remain unverified."
     }
   ]
 }

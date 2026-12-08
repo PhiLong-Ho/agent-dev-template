@@ -27,14 +27,14 @@
     "tools/tests/test_evidence.py": {
       "entry": "tools/tests/test_evidence.py"
     },
-    "tools/tests/test_graph_workflow.py": {
-      "entry": "tools/tests/test_graph_workflow.py"
-    },
     "tools/tests/test_run_monitor.py": {
       "entry": "tools/tests/test_run_monitor.py"
     },
     "tools/tests/test_privacy.py": {
       "entry": "tools/tests/test_privacy.py"
+    },
+    "tools/tests/test_ui_reference.py": {
+      "entry": "tools/tests/test_ui_reference.py"
     }
   },
   "requirements": [
@@ -220,61 +220,45 @@
     },
     {
       "id": "WF-GRAPH-001",
-      "criterion": "Bounded current code-review-graph context and safe adaptive search routing for Claude/Codex coding and review.",
+      "criterion": "Retired by owner request: WF-GRAPH-001 remains for historical traceability; no active graph feature is required.",
       "spec_section": "Functional Requirements",
       "spec_requirement": "FR-004",
-      "coverage": "partial",
-      "gap": "Native client hook activation/trust requires session restart and Codex /hooks. Shell interception deliberately targets simple symbol searches; exact/complex searches remain available. Large repositories beyond configured budgets fall back explicitly.",
+      "coverage": "manual",
+      "gap": "Retired, not pending implementation or verification. Historical evidence retains its original scope.",
       "dimensions": [
         "state",
         "platform"
       ],
-      "suites": [
-        "tools/tests/test_graph_workflow.py"
-      ],
-      "checks": [
-        "tools/tests/test_graph_workflow.py::HookTests",
-        "tools/tests/test_graph_workflow.py::InstalledGraphTests.test_real_crg_refresh_observes_edits_deletions_and_test_relationships"
-      ]
+      "suites": [],
+      "checks": []
     },
     {
       "id": "WF-INSTALL-001",
-      "criterion": "Idempotent backed-up user installation preserves unrelated settings, permissions and native trust.",
+      "criterion": "Retired by owner request: WF-INSTALL-001 remains for historical traceability; no active graph feature is required.",
       "spec_section": "Functional Requirements",
       "spec_requirement": "FR-005",
-      "coverage": "partial",
-      "gap": "Host fixtures exercise installation and direct hook payloads; native trust is never fabricated or bypassed. POSIX private-mode regression runs on Ubuntu CI and is explicitly skipped on Windows; Windows ACL preservation beyond normal inherited user-directory protection is not certified.",
+      "coverage": "manual",
+      "gap": "Retired, not pending implementation or verification. Historical evidence retains its original scope.",
       "dimensions": [
         "state",
         "platform"
       ],
-      "suites": [
-        "tools/tests/test_graph_workflow.py"
-      ],
-      "checks": [
-        "tools/tests/test_graph_workflow.py::InstallerTests"
-      ]
+      "suites": [],
+      "checks": []
     },
     {
       "id": "WF-SNAPSHOT-001",
-      "criterion": "Release-only Graphify AST and structural document snapshot excludes unrelated inputs and binds source/checksums.",
+      "criterion": "Retired by owner request: WF-SNAPSHOT-001 remains for historical traceability; no active graph feature is required.",
       "spec_section": "Functional Requirements",
       "spec_requirement": "FR-006",
-      "coverage": "partial",
-      "gap": "Default release graph is local AST plus explicit text headings/links and file coverage, not semantic document inference. Actual hosted release publication is unrun until requested.",
+      "coverage": "manual",
+      "gap": "Retired, not pending implementation or verification. Historical evidence retains its original scope.",
       "dimensions": [
         "state",
         "platform"
       ],
-      "suites": [
-        "tools/tests/test_graph_workflow.py",
-        "tools/tests/test_pipeline.py"
-      ],
-      "checks": [
-        "tools/tests/test_graph_workflow.py::GraphPolicyTests",
-        "tools/tests/test_graph_workflow.py::InstalledGraphTests.test_real_graphify_release_contains_code_docs_links_and_provenance",
-        "tools/tests/test_pipeline.py::ReleaseTests.test_graph_assets_are_required_exported_and_validated_before_publish"
-      ]
+      "suites": [],
+      "checks": []
     },
     {
       "id": "WF-REFERENCE-001",
@@ -288,10 +272,11 @@
         "platform"
       ],
       "suites": [
-        "tools/tests/test_graph_workflow.py"
+        "tools/tests/test_ui_reference.py"
       ],
       "checks": [
-        "tools/tests/test_graph_workflow.py::UIReferenceTests"
+        "tools/tests/test_ui_reference.py::UIReferenceTests",
+        "tools/tests/test_ui_reference.py::UIReferenceTests.test_source_inventory_git_has_a_deadline"
       ]
     },
     {
@@ -340,7 +325,7 @@
     },
     {
       "id": "WF-PRIVACY-001",
-      "criterion": "Raw personal/device evidence is rejected from tracked paths and public-host input; private local capture remains allowed. Publication scope is current host run only; explicit withdrawal does not certify missing evidence. Release packaging checks uncompressed current-host input before sealing; verify/export/publication reject forbidden archive member paths and capture/archive signatures even with valid integrity hashes, without extracting members or calling GitHub.",
+      "criterion": "Raw personal/device evidence is rejected from tracked paths and public-host input; private local capture remains allowed. Publication scope is current host run only; explicit withdrawal does not certify missing evidence. Release packaging checks uncompressed current-host input before sealing; verify/export/publication reject forbidden archive member paths and capture/archive signatures even with valid integrity hashes, without extracting members or calling GitHub. Raw telemetry-store paths are rejected from tracked candidates and public evidence; aggregate proposals require owner review. Recognized legacy graph cache directories remain private when selected as evidence roots, used as ancestors of an evidence root, force-indexed or nested in integrity-valid archives; renamed SQLite stores are rejected by public-input signature.",
       "spec_section": "Nonfunctional Requirements",
       "spec_requirement": "NFR-011",
       "coverage": "partial",
@@ -357,7 +342,46 @@
         "tools/tests/test_privacy.py::PrivacyTests",
         "tools/tests/test_pipeline.py::ReleaseTests.test_clean_archive_privacy_validation_needs_no_extraction",
         "tools/tests/test_pipeline.py::ReleaseTests.test_contaminated_host_source_is_rejected_before_sealing",
-        "tools/tests/test_pipeline.py::ReleaseTests.test_integrity_valid_private_archive_is_rejected_before_github_calls"
+        "tools/tests/test_pipeline.py::ReleaseTests.test_integrity_valid_private_archive_is_rejected_before_github_calls",
+        "tools/tests/test_privacy.py::PrivacyTests.test_private_telemetry_store_paths_are_rejected_but_reviewable_aggregates_are_allowed",
+        "tools/tests/test_privacy.py::PrivacyTests.test_legacy_graph_cache_paths_are_rejected_without_blocking_source_or_summaries",
+        "tools/tests/test_privacy.py::PrivacyTests.test_force_indexed_ignored_graph_cache_fails_candidate_and_repository_guards",
+        "tools/tests/test_privacy.py::PrivacyTests.test_public_input_rejects_cache_root_and_ancestors"
+      ]
+    },
+    {
+      "id": "WF-OBSERVE-001",
+      "criterion": "Retired by owner request: WF-OBSERVE-001 remains for historical traceability; no active graph feature is required.",
+      "spec_section": "Functional Requirements",
+      "spec_requirement": "FR-008",
+      "coverage": "manual",
+      "gap": "Retired, not pending implementation or verification. Historical evidence retains its original scope.",
+      "dimensions": [
+        "state",
+        "platform"
+      ],
+      "suites": [],
+      "checks": []
+    },
+    {
+      "id": "WF-TOOLS-001",
+      "criterion": "Normal host/release workflows need no graph dependencies or routing; obsolete graph release configuration is rejected and UI-reference validation stays independent.",
+      "spec_section": "Functional Requirements",
+      "spec_requirement": "FR-009",
+      "coverage": "mapped",
+      "gap": "",
+      "dimensions": [
+        "state",
+        "platform"
+      ],
+      "suites": [
+        "tools/tests/test_pipeline.py",
+        "tools/tests/test_ui_reference.py"
+      ],
+      "checks": [
+        "tools/tests/test_pipeline.py::ProjectTests.test_retired_graph_release_option_is_rejected",
+        "tools/tests/test_pipeline.py::ReleaseTests.test_release_export_and_reports_work_without_graph_integration",
+        "tools/tests/test_ui_reference.py::UIReferenceTests"
       ]
     }
   ]

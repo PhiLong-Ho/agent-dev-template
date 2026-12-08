@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "archive": "evidence.zip",
+  "archive_sha256": "509121f12a5b2e7c7b09c249c24c29967f7b1b9db0d6f8194d7ecfc3fc075aa2",
+  "archive_bytes": 1226218,
+  "file_count": 39,
+  "raw_bytes": 1917088,
+  "created_utc": "2026-10-21T08:14:45.664987+00:00",
+  "context": {
+    "scope": "Windows host: 93 passed, 1 privilege-dependent skip; lint/format/UI-reference/requirements/coverage/docs/privacy passed. Seven architecture diagrams rendered and inspected; local migration preservation verified. No app/device/performance or remote publication.",
+    "source_commit": "f81bded460340f464cc8d00fbb8c77fcf11f2a05",
+    "tested_source_files_sha256": "98247e811cd02243bb8a9584d3dc6455b39b71e3844ef74b7725e6dc01de32b8",
+    "host_report_sha256": "64a023ef5a9194dde5de03e8b90f8f265e420707588ffdbf785195ed1f27b838"
+  },
+  "storage": {
+    "kind": "local-only",
+    "path": "artifacts/evidence/default-tooling-removal/evidence.zip",
+    "availability": "Verified local bytes available to reviewers; not uploaded. Raw host logs contain machine paths and require privacy review before any publication.",
+    "retention": "Retain locally through owner review; no remote availability or retention promised."
+  }
+}

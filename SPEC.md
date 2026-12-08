@@ -61,31 +61,31 @@ source/result/artifact hashes; publication must refuse before remote mutations.
 3. **Given** corrupt/missing/mismatched evidence or an existing published release,
    **When** publish runs, **Then** no release is overwritten or made public.
 
-### User Story 4 — Use graph-first development (Priority: P1)
+### User Story 4 - Use default source tools and current UI references (Priority: P1)
 
-**Independent Test**: Feed Claude/Codex hook payloads to an isolated repository,
-change/delete code and exercise useful hits, misses, overrides and tool failures.
-Release fixtures must index current code/documents and reject excluded inputs.
+Use native file reads, scoped searches and ordinary shell/test commands directly.
+Project setup and agent work require no graph service, hook, skill or installation.
+
+**Independent Test**: Run the normal host and release fixtures without graph
+packages installed; verify the independent UI-reference gate still rejects changed
+sources/images and missing approval/state information.
 
 **Acceptance Scenarios**:
 
-1. Given any coding/review session, when a prompt, code search or edit occurs,
-   then code-review-graph refreshes locally within a bound and supplies navigation
-   and change-impact context; unavailable/stale graphs disclose fallback.
-2. Given a simple repeated symbol search with a fresh graph hit, when the hook
-   redirects it, then it returns valid deny JSON and useful locations, with an
-   explicit comment override and bounded retries. Literal/complex/cross-repository
-   searches and graph misses remain available. Hooks never approve permissions.
-3. Given an authorized local installation, when run twice, then both clients use
-   one maintained implementation, existing unrelated settings survive, backups
-   exist, and Codex's native hook trust remains a separate user action.
-4. Given a release build, when Graphify runs, then only current eligible tracked
-   code/documents enter a checksummed release snapshot. Routine hooks never
-   regenerate Graphify. Documentation indexing states its structural scope.
-5. Given a UI change, when preparing acceptance and final review, then the latest
-   approved reference catalog is reconciled for affected screens/states; missing
-   or stale references block the configured reference gate. The starter declares
-   that no product UI exists rather than fabricating screenshots or approval.
+1. Given a fresh checkout, when installing the documented development dependencies
+   and running host checks, then no graph CLI, daemon, hook or index is required.
+2. Given a normal release, then report, artifact, source, checksum, archive and
+   privacy checks remain mandatory without graph generation or graph assets.
+3. Given obsolete release graph configuration, then validation rejects it with
+   migration guidance rather than silently changing its intended release contents.
+4. Given a UI change, then latest approved references remain bound to current
+   source/images and actual approval independently of code-navigation tools.
+
+Graph routing, its installer, release snapshots and usage observation were retired
+at the owner's request. Their stable requirement IDs remain historical records,
+not pending work. The obsolete installation guide and graph-specific search
+configuration are omitted from current checkouts. Retained caches and historical
+evidence remain private.
 
 ### Edge Cases
 
@@ -111,28 +111,27 @@ Release fixtures must index current code/documents and reject excluded inputs.
   within the authorized repository and expose failures rather than claim success.
   Existing protection MUST be preserved for explicit reconciliation, not overwritten.
 
-- **FR-004**: Shared Claude/Codex hooks MUST automatically consult locally refreshed
-  code-review-graph for prompts, code searches/edits and review impact. Bound time,
-  context, traversal, file sizes and concurrency. Parameterized search results are
-  hints, never exhaustive literal results. Windows path separators MUST survive parsing; ambiguous scopes MUST NOT deny
-  the original search. Missing, failed, corrupt or concurrently
-  updating graphs MUST allow explicit diagnosed fallback; no permanent search loop.
-- **FR-005**: User-scope installation MUST be idempotent, preserve unrelated settings
-  and permission policy, preserve existing file modes, create private backups and
-  private new configuration files, avoid repository-controlled command
-  execution and leave native hook trust intact. Both clients use valid event JSON.
-- **FR-006**: Graphify generation MUST run only during explicit release builds from
-  current tracked eligible code/docs and project build configuration, with source/hash provenance and required
-  checksum-bound assets. Exclude evidence, screenshots, local/secret configuration,
-  binaries, caches and generated/vendor output even if tracked. AST extraction and
-  deterministic document headings/links MUST connect to referenced code nodes and
-  be labeled distinctly from optional
-  LLM semantic extraction. No automatic paid provider calls are introduced.
+- **FR-004**: Retired: automatic graph routing and mandatory graph navigation are removed. Use ordinary source tools directly; retain this ID for historical traceability.
+
+- **FR-005**: Retired: the user-scope graph installer and installed graph skills/hooks are removed. Unrelated user settings and native tool permissions are outside this retired feature.
+
+- **FR-006**: Retired: releases no longer construct or require Graphify snapshots. Existing historical release evidence remains immutable; current release integrity checks remain mandatory.
+
 - **FR-007**: A master UI reference catalog MUST identify latest approved renders
   per screen/state/configuration, source fingerprints, raw evidence location and
   actual reviewer identity/date. Validation MUST reject missing/altered references
   or changed relevant UI sources. Updates require inspection and actual approval;
   preserve history in evidence archives. No-UI projects explicitly declare scope.
+
+- **FR-008**: Retired: graph usage observation and statistics commands are removed.
+  Existing private graph caches, telemetry and backups remain excluded from source
+  and publication; historical measurements are not current execution evidence.
+
+- **FR-009**: Default tooling MUST use direct source inspection, scoped native
+  searches and ordinary project commands without graph routing or dependencies.
+  Host/release commands MUST run with development dependencies alone. Reject the
+  obsolete release.knowledge_graph option; preserve release integrity/privacy and
+  the independent latest-approved UI-reference gate. (WF-TOOLS-001)
 
 ### Nonfunctional Requirements
 
@@ -213,7 +212,13 @@ Release fixtures must index current code/documents and reject excluded inputs.
   signatures even when their member, archive and package hashes are valid.
   Intentional public UI references MUST use reviewed synthetic fixtures. Privacy
   withdrawal MUST be explicit and never count as verified evidence; retained
-  historical files MUST still pass original integrity checks. (WF-PRIVACY-001)
+  historical files MUST still pass original integrity checks. Legacy graph state
+  and telemetry-store paths MUST remain rejected from tracked candidates and
+  public evidence after removal of active graph tooling. Recognized cache paths
+  MUST be rejected in the public evidence root and its ancestors, in indexed
+  paths, and in sealed archive member paths. Renamed SQLite databases MUST be
+  rejected from public host evidence by signature.
+  (WF-PRIVACY-001)
 
 ### Key Entities
 
@@ -237,6 +242,5 @@ Release fixtures must index current code/documents and reject excluded inputs.
 
 Python 3.11+ runs workflow tooling; project languages may differ. GitHub CLI handles
 authorized repository setup/publication. The agent environment must support fresh
-independent reviewers. The optional explicitly invoked local installer configures user hooks and graph
-skills; it installs no credentials, API billing or unattended agent loop. Project-specific build,
+independent reviewers. No global agent configuration or graph dependency is required. Project-specific build,
 signing, E2E/device and visual adapters must be configured and verified explicitly.

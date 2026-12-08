@@ -106,12 +106,10 @@ Codex integration; equivalent independent agent tools can follow this protocol.
 Only create a Codex Goal when explicitly requested. Use a bounded objective,
 completion checks and the existing authorization scope; policy stays in Git.
 
-## Current graph and visual context
+## Current source and visual context
 
-Use [graph-first hooks/skill](GRAPH_FIRST.md) for coding and independent review.
-CRG updates during development with bounded diagnosed fallback. Graphify updates
-only in authorized release builds, excluding evidence/local config/images.
-For UI work inspect and reconcile [latest approved master views](ui-reference/README.md)
+Use native reads, scoped searches and ordinary project commands to inspect current
+source and tests. For UI work inspect and reconcile [latest approved master views](ui-reference/README.md)
 against actual renders before final review. Historical test captures remain archived.
 
 ## Every release candidate

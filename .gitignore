@@ -21,3 +21,5 @@ dist/
 .code-review-graph/
 graphify-out/
 .graph-first/
+
+.codegraph/

@@ -22,6 +22,13 @@ import run_tests
 
 
 class ProjectTests(unittest.TestCase):
+    def test_retired_graph_release_option_is_rejected(self):
+        for value in (True, False):
+            config = project.load()
+            config["release"]["knowledge_graph"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "retired"):
+                project.validate(config)
+
     def test_rejects_invalid_command_and_identity_configurations(self):
         good = project.load()
         for key, value in [
@@ -361,7 +368,6 @@ class ReleaseTests(unittest.TestCase):
         self.git("config", "user.email", "fixture@example.invalid")
         config = project.load()
         config.update(name="fixture", repository="owner/repo", version="0.1.0")
-        config["release"]["knowledge_graph"] = False  # General release integrity fixture.
         project.write_json(self.root / "project.json", config)
         (self.root / ".gitignore").write_text("artifacts/\n", encoding="utf-8")
         (self.root / "CHANGELOG.md").write_text(
@@ -499,6 +505,11 @@ class ReleaseTests(unittest.TestCase):
                 ("host/logcat.txt", b"synthetic device log"),
                 ("host/nested.zip", b"synthetic archive"),
                 ("host/renamed.txt", b"\x89PNG\r\n\x1a\nsynthetic image"),
+                ("host/.code-review-graph/graph.db", b"SQLite format 3\0synthetic"),
+                ("host/.codegraph/graph.db", b"SQLite format 3\0synthetic"),
+                ("host/.graph-first/session.json", b"{}"),
+                ("host/graphify-out/graph.json", b"{}"),
+                ("host/renamed-db.txt", b"SQLite format 3\0synthetic"),
             ]
         ):
             self.output = self.root / f"artifacts/private-source-{index}"
@@ -525,6 +536,11 @@ class ReleaseTests(unittest.TestCase):
             ("host/logcat.txt", b"synthetic device log"),
             ("host/nested.zip", b"synthetic archive"),
             ("host/renamed.txt", b"\x89PNG\r\n\x1a\nsynthetic image"),
+            ("host/.code-review-graph/graph.db", b"SQLite format 3\0synthetic"),
+            ("host/.codegraph/graph.db", b"SQLite format 3\0synthetic"),
+            ("host/.graph-first/session.json", b"{}"),
+            ("host/graphify-out/graph.json", b"{}"),
+            ("host/renamed-db.txt", b"SQLite format 3\0synthetic"),
             ("host/renamed.txt", b"PK\x03\x04synthetic archive"),
         ]:
             with self.subTest(name=name, data=data):
@@ -547,40 +563,19 @@ class ReleaseTests(unittest.TestCase):
                     remote.assert_not_called()
                     extractall.assert_not_called()
 
-    def test_graph_assets_are_required_exported_and_validated_before_publish(self):
-        config = project.load(self.root)
-        config["release"]["knowledge_graph"] = True
-        project.write_json(self.root / "project.json", config)
-        (self.root / "example.py").write_text("def greet():\n    return 'hi'\n", encoding="utf-8")
-        self.git("add", ".")
-        record = project.read_json(self.root / review_gate.RECORD)
-        record["candidate_sha256"] = review_gate.candidate(self.root)
-        project.write_json(self.root / review_gate.RECORD, record)
-        self.git("add", review_gate.RECORD)
-        self.git("commit", "-qm", "graph fixture")
-        self.git("tag", "-f", "v0.1.0")
+    def test_release_export_and_reports_work_without_graph_integration(self):
         self.package()
-        destination = self.root / "artifacts/graph-export"
+        destination = self.root / "artifacts/default-export"
         release.export_package(self.root, self.output, destination)
-        self.assertTrue((destination / "knowledge-graph.zip").is_file())
-        manifest_path = self.output / "knowledge-graph-manifest.json"
-        manifest = project.read_json(manifest_path)
-        manifest["source_commit"] = "wrong"
-        project.write_json(manifest_path, manifest)
+        self.assertTrue((destination / "example-0.1.0.zip").is_file())
+        self.assertTrue((destination / "release-evidence.zip").is_file())
+        report = project.read_json(self.output / "release-report.json")
+        self.assertNotIn("knowledge_graph", report)
+        report["knowledge_graph"] = True
+        project.write_json(self.output / "release-report.json", report)
         self.reseal()
-        records = release.inventory(self.root, documents=True, tracked=True)
-        with (
-            mock.patch.object(release.subprocess, "run") as remote,
-            mock.patch.object(release, "inventory", return_value=records),
-        ):
-            with mock.patch.object(
-                release,
-                "context",
-                return_value=(config, project.read_json(self.output / "package.json")["source"]),
-            ):
-                with self.assertRaisesRegex(ValueError, "knowledge graph"):
-                    release.publish(self.root, self.output)
-            remote.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "Retired graph"):
+            release.validate(self.root, self.output)
 
     def test_resealed_raw_test_or_source_context_mismatch_is_rejected(self):
         self.package()
