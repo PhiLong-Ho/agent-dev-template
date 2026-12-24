@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architecture KB"
+  short_description: "Capture or refresh cross-repo architecture and concept KB"
+policy:
+  allow_implicit_invocation: false

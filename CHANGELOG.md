@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Add optional `arch-kb` skill (`.agents/skills/arch-kb/SKILL.md`) and standalone
+  setup guide (`docs/ARCH_KB_SETUP.md`) for teams adopting an opt-in Git-controlled
+  cross-repo architecture and domain-concept knowledge base with proactive capture
+  suggestions; default workflows remain native with zero extra dependencies.
+
 - Restore native source/search tooling; remove graph hooks, skills, dependencies,
   telemetry commands and release graph generation while preserving UI-reference
   and release evidence checks. Earlier graph entries below are historical.

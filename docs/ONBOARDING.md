@@ -97,6 +97,9 @@ applying protection are not successful setup. Never fix gates by forging results
 
 Read files and use scoped native searches or normal shell/test commands directly.
 No graph index, skill, daemon, client trust step or extra dependency is required.
+For multi-repo systems that want an opt-in Git-controlled architecture & domain-concept
+knowledge base (with an optional local read-only stdio MCP), see
+[Architecture KB setup](ARCH_KB_SETUP.md).
 After removing a prior global graph installation, restart Claude/Codex to clear
 already-loaded guidance. Keep unrelated settings and model selection.
 Enable actual [UI references](ui-reference/README.md) when replacing the CLI with a

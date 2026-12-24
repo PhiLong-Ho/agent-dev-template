@@ -22,3 +22,6 @@ local host, native Codex routing, graph tool fixtures and explicit remaining gap
 
 - [Graph First retirement delivery](0.1.0/graph-retirement-push/summary.md):
   current Windows host verification and local evidence.
+
+- [Optional `arch-kb` skill and setup guide](0.1.0/arch-kb-skill/summary.md):
+  Windows host verification, starter YAML/Mermaid checks, and local verified archive.

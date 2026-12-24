@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "archive": "evidence.zip",
+  "archive_sha256": "4456057a9d6baa6d5bd309b7ba3999618e790c90d628f039833c7959891e7c69",
+  "archive_bytes": 38069,
+  "file_count": 17,
+  "raw_bytes": 190429,
+  "created_utc": "2026-12-24T04:54:34.684913+00:00",
+  "context": {
+    "scope": "Windows host quality run for optional arch-kb skill and setup guide (FR-010/WF-ARCHKB-001); 97 passed, 1 Windows symlink-privilege skip; lint/format/UI-reference/requirements/coverage/docs/privacy passed. No live Copilot/Codex client or optional MCP runtime execution.",
+    "packaging_commit": "7247e06fe5dd3c2e34e19a96d8031934371f8c31",
+    "packaging_tree_dirty": true
+  },
+  "storage": {
+    "kind": "local-only",
+    "path": "artifacts/evidence/arch-kb-skill-v6/evidence.zip",
+    "availability": "Verified local bytes available to reviewers; not uploaded. Raw host logs contain machine paths and require privacy review before any publication.",
+    "retention": "Retain locally through owner review; no remote availability or retention promised."
+  }
+}

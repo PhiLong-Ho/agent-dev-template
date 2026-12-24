@@ -22,13 +22,32 @@ graph generation. The obsolete release.knowledge_graph option fails validation.
 UI-reference checks remain mandatory when applicable, with the starter's honest
 no-ui catalog and no invented product render/approval.
 
+### Optional architecture & concept knowledge base (`arch-kb`)
+
+Teams managing multi-repo systems MAY opt into the [`arch-kb` skill](../../.agents/skills/arch-kb/SKILL.md)
+and [setup guide](../ARCH_KB_SETUP.md) for a Git-controlled architecture graph and
+repo-local domain concept docs (`docs/concept/`). The template ships only the
+explicit-invocation skill definition and setup contract (no bundled MCP server or
+KB validator runtime):
+- YAML-only setups work with native file reads and an adopting KB repository's own
+  fail-closed graph validator without installing any MCP server or extra template
+  dependency.
+- Proactive capture/concept suggestions live in the separately installed opt-in
+  routing block and MUST NOT modify KB or concept files without explicit user
+  confirmation.
+- Starter schemas and captured entries require unique canonical IDs, valid
+  edge/flow endpoints, existing local doc links, opaque secret references only,
+  and destination repository visibility/privacy checks before writing.
+
 ## Requirements
 
 ### Functional Requirements
 
 Baseline FR-009/WF-TOOLS-001 owns default-tool behavior. FR-007/WF-REFERENCE-001
 continues to own the independent [UI-reference protocol](../ui-reference/README.md).
-FR-004/005/006/008 and their WF records are retired history, not future work.
+FR-010/WF-ARCHKB-001 owns the opt-in `arch-kb` skill and setup contract without
+changing native defaults. FR-004/005/006/008 and their WF records are retired
+history, not future work.
 
 ### Key Entities
 
