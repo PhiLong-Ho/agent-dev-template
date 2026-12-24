@@ -31,7 +31,7 @@ flowchart TB
 | tools/evidence.py | Byte-preserving capture, safe names and manifest/ZIP verification |
 | tools/release.py | Current quality/build, report/archive/checksums, pre-publication validation |
 | tools/bootstrap.py | Explicit local identity setup and authorized remote protection |
-| .agents/skills/ | Spec-first, UI preflight and final independent review routing |
+| .agents/skills/ | Spec-first, architecture/UI preflight, optional [arch-kb](ARCH_KB_SETUP.md) KB maintenance, and final independent review routing |
 
 The agent session orchestrates reviews and user decisions. Actions executes
 deterministic checks; no model credential or automatic reviewer identity service

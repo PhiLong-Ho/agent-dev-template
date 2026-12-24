@@ -133,6 +133,15 @@ evidence remain private.
   obsolete release.knowledge_graph option; preserve release integrity/privacy and
   the independent latest-approved UI-reference gate. (WF-TOOLS-001)
 
+- **FR-010**: The template MAY ship an optional, explicit-invocation architecture
+  and domain-concept knowledge base skill (`.agents/skills/arch-kb/`) and
+  standalone setup guide (`docs/ARCH_KB_SETUP.md`) without altering default native
+  tooling, `requirements-dev.txt`, or host/release gates. The skill and guide MUST
+  define both YAML-only and optional read-only MCP adoption paths, require matching
+  MCP root or YAML fallback, specify fail-closed graph validation and destination
+  privacy/secrets checks on adoption, and require explicit user confirmation before
+  writing any KB or concept files from proactive suggestions. (WF-ARCHKB-001)
+
 ### Nonfunctional Requirements
 
 - **NFR-001**: Spec and observable acceptance precede implementation. UI expert

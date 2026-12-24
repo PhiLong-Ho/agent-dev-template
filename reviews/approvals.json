@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "candidate_sha256": "4ca5ec84e72600a4b2065a0f5b206823cf901bfced985d962d5b41d6e816df57",
+  "candidate_sha256": "7c7952099993a20c61477d7a668cce6070479dbf04e5db5c825c2da16ceccc79",
   "reviews": [
     {
-      "agent_id": "/root/graph_revised_review_a",
+      "agent_id": "copilot-cli/code-review/arch-kb-ship6-rev-1",
       "fresh_agent": true,
       "verdict": "approve",
-      "reviewed_at": "2026-12-08T15:43:20.2232686Z",
-      "scope": "Full staged retirement and setup cleanup; FR-007/FR-009/NFR-011; active docs, requirements, CI, release privacy, architecture and rendered sequence; archive and focused checks.",
-      "summary": "No blockers. Verified all 17 final raw members and 85 source fingerprints. Host 97 passed with one symlink-privilege skip; focused release, privacy, UI, docs, coverage and Windows junction/UTF-8 checks passed. Unpublished records and raw archives are outside the staged scope. Hosted CI, live migration, app/device/performance remain unverified."
+      "reviewed_at": "2026-12-24T04:58:00Z",
+      "scope": "All 17 staged files on feat/arch-kb-skill; FR-009/WF-TOOLS-001, FR-010/WF-ARCHKB-001, NFR-007/NFR-010/NFR-011; verified v6 evidence archive, raw host report, starter YAML, Mermaid syntax, and read-only validators.",
+      "summary": "Independently verified the exact staged digest, evidence archive, and host report (97 passed, 1 Windows symlink-privilege skip); read-only checks, starter YAML validation, and Mermaid syntax checks passed. Opt-in contract preserves native defaults with no proprietary or personal data; live Copilot CLI/Codex invocation, MCP scoping, root overrides, concurrent-write protection, and rollback remain adoption-time checks, and owner accepted the disclosed NFR-010 timing deviation."
     },
     {
-      "agent_id": "/root/graph_revised_review_b",
+      "agent_id": "copilot-cli/code-review/arch-kb-ship6-rev-2",
       "fresh_agent": true,
       "verdict": "approve",
-      "reviewed_at": "2026-12-08T15:44:10.5521722Z",
-      "scope": "Full staged retirement; WF-TOOLS-001, WF-REFERENCE-001, WF-PRIVACY-001; active docs, CI and release compatibility; rendered architecture, archives and source binding.",
-      "summary": "No blockers. Verified all six supplied ZIPs, 17 final raw members and 85 source hashes. Independent focused rerun 21 passed and one privilege-dependent skip, plus Windows junction ancestry; staged scope excludes unpublished records/raw artifacts. Hosted CI, release, live migration, product UI/device/performance remain unverified."
+      "reviewed_at": "2026-12-24T04:58:15Z",
+      "scope": "All 17 staged files on feat/arch-kb-skill; SPEC.md, docs/specs/default-tooling.md, docs/requirements.json, docs/coverage.md, .agents/skills/arch-kb/, docs/ARCH_KB_SETUP.md, docs/architecture/features/default-tooling.md, docs/changes/arch-kb-skill.md, testresults/0.1.0/arch-kb-skill/*, v6 archive, and read-only validators.",
+      "summary": "No blocking findings across the 17 staged files; verified local archive matched the raw host run (97 passed, 1 skipped), and the four read-only compliance checks and starter YAML traversals passed. Owner accepted the disclosed architecture preflight timing deviation; live client invocation, root overrides, snapshot validation, optional MCP execution, rollback, and the skipped Windows symlink case remain unverified."
     }
   ]
 }

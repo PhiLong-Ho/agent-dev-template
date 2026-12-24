@@ -29,6 +29,7 @@ Long runs print an attach command for the [local status viewer](docs/LOCAL_MONIT
 For an existing project, use [the adoption guide and ready-to-use prompt](docs/ADOPTING.md).
 
 Use ordinary source tools directly; no graph setup is required.
+Optional multi-repo architecture & concept knowledge base: [Architecture KB setup](docs/ARCH_KB_SETUP.md) ([`arch-kb` skill](.agents/skills/arch-kb/SKILL.md)).
 Maintain [latest approved UI references](docs/ui-reference/README.md) for UI changes.
 
 Test evidence: [privacy policy](docs/PRIVACY.md). Personal app captures stay local;
